@@ -6,7 +6,7 @@ image=$1
 name="login-why-$$"
 client=mysql; [[ $image == mariadb* ]] && client=mariadb
 tmp=$(mktemp -d)
-trap 'docker rm -f "$name" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
+trap 'docker rm -fv "$name" >/dev/null 2>&1 || true; rm -rf "$tmp"' EXIT
 docker run -d --name "$name" -m 900m -e MYSQL_ROOT_PASSWORD=first "$image" >/dev/null
 sql() { docker exec -i "$name" "$client" -h 127.0.0.1 -uroot -pfirst "$@" 2>/dev/null; }
 for _ in $(seq 90); do sql -e 'select 1' >/dev/null && break; sleep 1; done
