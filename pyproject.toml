@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mysql-login-why"
+version = "0.1.0"
+description = "Find out why MySQL or MariaDB says \"Access denied for user\" (ERROR 1045, 1698, 1044, 1130): socket login, wrong host, anonymous account, forgotten option file, Docker volume. Offline, read-only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Saizul Amin" }]
+keywords = ["mysql", "mariadb", "access-denied", "error-1045", "error-1698", "auth-socket", "unix-socket", "root-password", "docker", "troubleshooting"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Environment :: Console",
+    "Topic :: Database",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "build>=1.0"]
+
+[project.urls]
+Homepage = "https://github.com/saizul/mysql-login-why"
+Issues = "https://github.com/saizul/mysql-login-why/issues"
+Changelog = "https://github.com/saizul/mysql-login-why/blob/main/CHANGELOG.md"
+Author = "https://saizul.com/"
+
+[project.scripts]
+mysql-login-why = "mysql_login_why.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mysql_login_why = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "S"]
+ignore = ["S101", "S603", "S607", "S310", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/mysql_login_why/*" = ["S608"]
+"tests/*" = ["S103", "S104", "S105", "S106", "S108", "B023", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["mysql_login_why", "conftest"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src/mysql_login_why"]
